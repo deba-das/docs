@@ -1,0 +1,726 @@
+<!doctype html>
+<html lang="en" data-theme="auto">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Home · Debaprasanna Das</title>
+<meta name="description" content="Principal Engineer building production AI agents on Salesforce's Einstein Platform.">
+<meta property="og:title" content="Debaprasanna Das · Principal Engineer">
+<meta property="og:description" content="Principal Engineer building production AI agents on Salesforce's Einstein Platform.">
+<meta property="og:type" content="website">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Fraunces:opsz,wght@9..144,500;9..144,700&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --font-display: "Fraunces", Georgia, serif;
+    --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+    --bg: #ffffff;
+    --bg-soft: #f8fafc;
+    --bg-elev: #ffffff;
+    --bg-code: #f6f8fa;
+    --border: #e5e7eb;
+    --border-strong: #d1d5db;
+    --ink: #0f172a;
+    --ink-soft: #475569;
+    --ink-mute: #64748b;
+    --accent: #2563eb;
+    --accent-soft: #dbeafe;
+    --ok: #16a34a;
+    --warn: #d97706;
+    --danger: #dc2626;
+    --shadow: 0 1px 2px rgba(15,23,42,.04), 0 4px 12px rgba(15,23,42,.04);
+
+    --topbar-h: 60px;
+    --sidebar-w: 280px;
+    --toc-w: 240px;
+    --content-max: 760px;
+  }
+
+  [data-theme="dark"] {
+    --bg: #0b1220;
+    --bg-soft: #0f172a;
+    --bg-elev: #111a2e;
+    --bg-code: #0d1729;
+    --border: #1f2a44;
+    --border-strong: #2a3656;
+    --ink: #e6edf7;
+    --ink-soft: #b8c2d6;
+    --ink-mute: #8b97b3;
+    --accent: #60a5fa;
+    --accent-soft: #1e3a8a;
+    --shadow: 0 1px 2px rgba(0,0,0,.4), 0 4px 16px rgba(0,0,0,.3);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    [data-theme="auto"] {
+      --bg: #0b1220; --bg-soft: #0f172a; --bg-elev: #111a2e; --bg-code: #0d1729;
+      --border: #1f2a44; --border-strong: #2a3656;
+      --ink: #e6edf7; --ink-soft: #b8c2d6; --ink-mute: #8b97b3;
+      --accent: #60a5fa; --accent-soft: #1e3a8a;
+      --shadow: 0 1px 2px rgba(0,0,0,.4), 0 4px 16px rgba(0,0,0,.3);
+    }
+  }
+
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: calc(var(--topbar-h) + 16px); }
+  body {
+    margin: 0;
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.6;
+    color: var(--ink);
+    background: var(--bg);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+  .skip {
+    position: absolute; left: -9999px; top: 0;
+    background: var(--accent); color: white; padding: 8px 12px; z-index: 1000;
+  }
+  .skip:focus { left: 8px; top: 8px; }
+
+  /* Topbar */
+  .topbar {
+    position: sticky; top: 0; z-index: 100;
+    height: var(--topbar-h);
+    display: flex; align-items: center; gap: 16px;
+    padding: 0 20px;
+    background: color-mix(in srgb, var(--bg) 85%, transparent);
+    backdrop-filter: saturate(160%) blur(10px);
+    -webkit-backdrop-filter: saturate(160%) blur(10px);
+    border-bottom: 1px solid var(--border);
+  }
+  .brand {
+    display: flex; align-items: center; gap: 10px;
+    font-weight: 700; color: var(--ink); font-size: 15px;
+  }
+  .brand:hover { text-decoration: none; }
+  .brand-mark {
+    width: 26px; height: 26px; border-radius: 7px;
+    background: linear-gradient(135deg, var(--accent), #a855f7);
+    display: grid; place-items: center; color: white;
+    font-family: var(--font-display); font-weight: 700; font-size: 14px;
+  }
+  .topnav { display: flex; gap: 4px; margin-left: 12px; }
+  .topnav a {
+    color: var(--ink-soft); padding: 6px 10px; border-radius: 6px; font-size: 14px; font-weight: 500;
+  }
+  .topnav a:hover { background: var(--bg-soft); color: var(--ink); text-decoration: none; }
+  .topnav a.active { color: var(--accent); }
+
+  .topbar-spacer { flex: 1; }
+
+  .search {
+    display: flex; align-items: center; gap: 8px;
+    width: 240px; padding: 7px 12px;
+    background: var(--bg-soft); border: 1px solid var(--border); border-radius: 8px;
+    color: var(--ink-mute); font-size: 13px; cursor: text;
+  }
+  .search:hover { border-color: var(--border-strong); }
+  .search kbd {
+    margin-left: auto;
+    font-family: var(--font-sans); font-size: 11px; font-weight: 600;
+    padding: 2px 6px; border-radius: 4px;
+    background: var(--bg); border: 1px solid var(--border); color: var(--ink-mute);
+  }
+
+  .icon-btn {
+    width: 36px; height: 36px; display: grid; place-items: center;
+    background: transparent; border: 1px solid transparent; border-radius: 8px;
+    color: var(--ink-soft); cursor: pointer;
+  }
+  .icon-btn:hover { background: var(--bg-soft); color: var(--ink); border-color: var(--border); }
+  .icon-btn svg { width: 18px; height: 18px; }
+
+  .menu-btn { display: none; }
+
+  /* Layout */
+  .layout {
+    display: grid;
+    grid-template-columns: var(--sidebar-w) minmax(0, 1fr) var(--toc-w);
+    gap: 32px;
+    max-width: 1320px;
+    margin: 0 auto;
+    padding: 24px 24px 80px;
+  }
+
+  /* Left sidebar */
+  .sidebar-left {
+    position: sticky; top: calc(var(--topbar-h) + 16px); align-self: start;
+    max-height: calc(100vh - var(--topbar-h) - 32px);
+    overflow-y: auto;
+    padding-right: 8px;
+    font-size: 14px;
+  }
+  .sb-section { margin-bottom: 20px; }
+  .sb-title {
+    font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase;
+    color: var(--ink); margin: 6px 8px 8px;
+  }
+  .sb-list { list-style: none; padding: 0; margin: 0; }
+  .sb-list a {
+    display: block; padding: 6px 10px; border-radius: 6px;
+    color: var(--ink-soft); border-left: 2px solid transparent;
+  }
+  .sb-list a:hover { background: var(--bg-soft); color: var(--ink); text-decoration: none; }
+  .sb-list a.current {
+    color: var(--accent); background: var(--accent-soft);
+    border-left-color: var(--accent); font-weight: 600;
+  }
+
+  /* Main column */
+  main { min-width: 0; max-width: var(--content-max); }
+
+  .breadcrumbs {
+    font-size: 13px; color: var(--ink-mute); margin-bottom: 16px;
+  }
+  .breadcrumbs a { color: var(--ink-mute); }
+  .breadcrumbs a:hover { color: var(--accent); }
+  .breadcrumbs span { margin: 0 6px; opacity: .6; }
+
+  .article-head h1 {
+    font-family: var(--font-display);
+    font-size: 42px; line-height: 1.1; letter-spacing: -.02em;
+    margin: 0 0 12px;
+    color: var(--ink);
+  }
+  .article-head h1 .accent { color: var(--accent); }
+  .lead {
+    font-size: 19px; line-height: 1.55; color: var(--ink-soft);
+    margin: 0 0 20px;
+  }
+  .meta {
+    display: flex; flex-wrap: wrap; gap: 14px; align-items: center;
+    padding: 10px 0 24px; margin-bottom: 28px;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px; color: var(--ink-mute);
+  }
+  .meta-item { display: inline-flex; align-items: center; gap: 6px; }
+  .meta a { color: var(--ink-mute); }
+  .meta a:hover { color: var(--accent); }
+
+  article h2 {
+    font-family: var(--font-display);
+    font-size: 28px; line-height: 1.25; letter-spacing: -.01em;
+    margin: 48px 0 12px; padding-top: 8px;
+    color: var(--ink);
+    scroll-margin-top: 80px;
+  }
+  article h3 {
+    font-size: 19px; font-weight: 600; line-height: 1.35;
+    margin: 32px 0 10px; color: var(--ink);
+    scroll-margin-top: 80px;
+  }
+  article h2 .anchor, article h3 .anchor {
+    margin-left: 8px; opacity: 0; transition: opacity .15s;
+    color: var(--ink-mute); font-weight: 400; text-decoration: none;
+  }
+  article h2:hover .anchor, article h3:hover .anchor { opacity: 1; }
+
+  article p, article li { color: var(--ink); }
+  article p { margin: 0 0 16px; }
+  article ul, article ol { padding-left: 22px; margin: 0 0 16px; }
+  article li { margin-bottom: 6px; }
+
+  article :not(pre) > code {
+    font-family: var(--font-mono); font-size: 88%;
+    background: var(--bg-code); border: 1px solid var(--border);
+    padding: 1px 6px; border-radius: 4px;
+    color: var(--ink);
+  }
+
+  /* Callouts */
+  .callout {
+    display: grid; grid-template-columns: 28px 1fr; gap: 12px;
+    padding: 14px 18px; border-radius: 8px;
+    margin: 20px 0;
+    border: 1px solid var(--border);
+    background: var(--bg-soft);
+  }
+  .callout-icon { grid-row: span 2; padding-top: 2px; }
+  .callout-icon svg { width: 20px; height: 20px; }
+  .callout strong { display: block; margin-bottom: 4px; font-size: 14px; letter-spacing: .01em; }
+  .callout p { margin: 0; font-size: 15px; }
+  .callout.note { border-color: color-mix(in srgb, var(--accent) 30%, var(--border)); background: color-mix(in srgb, var(--accent) 6%, var(--bg-soft)); }
+  .callout.note .callout-icon { color: var(--accent); }
+  .callout.tip { border-color: color-mix(in srgb, var(--ok) 30%, var(--border)); background: color-mix(in srgb, var(--ok) 6%, var(--bg-soft)); }
+  .callout.tip .callout-icon { color: var(--ok); }
+  .callout.warn { border-color: color-mix(in srgb, var(--warn) 30%, var(--border)); background: color-mix(in srgb, var(--warn) 6%, var(--bg-soft)); }
+  .callout.warn .callout-icon { color: var(--warn); }
+
+  /* Stats */
+  .stats {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 12px;
+    margin: 20px 0 8px;
+  }
+  .stat {
+    padding: 16px 18px;
+    background: var(--bg-elev);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+  }
+  .stat-num {
+    font-family: var(--font-display);
+    font-size: 28px; font-weight: 600; letter-spacing: -.02em;
+    color: var(--accent);
+    line-height: 1;
+    margin-bottom: 6px;
+  }
+  .stat-label {
+    font-size: 12.5px; color: var(--ink-mute);
+    line-height: 1.4;
+  }
+
+  /* Card grid (projects / writing tiles) */
+  .cards {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 14px; margin: 20px 0 8px;
+  }
+  .card {
+    display: flex; flex-direction: column; gap: 8px;
+    padding: 18px;
+    border: 1px solid var(--border); border-radius: 10px;
+    background: var(--bg-elev); color: var(--ink);
+    transition: border-color .15s, transform .15s, box-shadow .15s;
+  }
+  .card:hover { border-color: var(--accent); text-decoration: none; transform: translateY(-1px); box-shadow: var(--shadow); }
+  .card-tag {
+    font-family: var(--font-mono);
+    font-size: 11px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase;
+    color: var(--accent);
+  }
+  .card-title {
+    font-weight: 600; font-size: 16px; margin: 0;
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    color: var(--ink);
+  }
+  .card-arrow { color: var(--ink-mute); transition: transform .15s, color .15s; flex-shrink: 0; }
+  .card:hover .card-arrow { transform: translateX(2px); color: var(--accent); }
+  .card-desc { font-size: 13.5px; line-height: 1.55; color: var(--ink-soft); margin: 0; }
+  .card-meta {
+    display: flex; gap: 10px; margin-top: auto; padding-top: 4px;
+    font-size: 12px; color: var(--ink-mute);
+  }
+  .card-meta span:not(:last-child)::after {
+    content: "·"; margin-left: 10px; opacity: .5;
+  }
+
+  /* Page footer (prev/next) */
+  .page-footer {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 14px;
+    margin-top: 56px; padding-top: 24px;
+    border-top: 1px solid var(--border);
+  }
+  .page-footer a {
+    display: block; padding: 14px 16px;
+    border: 1px solid var(--border); border-radius: 10px;
+    color: var(--ink); transition: border-color .15s;
+  }
+  .page-footer a:hover { border-color: var(--accent); text-decoration: none; }
+  .pf-label { font-size: 12px; color: var(--ink-mute); margin-bottom: 4px; }
+  .pf-title { font-weight: 600; color: var(--accent); }
+  .page-footer .next { text-align: right; }
+
+  .feedback {
+    margin-top: 32px; padding: 16px;
+    border: 1px dashed var(--border); border-radius: 10px;
+    text-align: center; color: var(--ink-soft); font-size: 14px;
+  }
+  .feedback button {
+    margin: 0 4px; padding: 4px 12px;
+    background: transparent; border: 1px solid var(--border-strong);
+    border-radius: 6px; cursor: pointer; color: var(--ink);
+    font-family: inherit; font-size: 13px;
+  }
+  .feedback button:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* Right sidebar (on-page TOC) */
+  .sidebar-right {
+    position: sticky; top: calc(var(--topbar-h) + 16px); align-self: start;
+    max-height: calc(100vh - var(--topbar-h) - 32px);
+    overflow-y: auto;
+    font-size: 13px;
+    padding-left: 8px;
+    border-left: 1px solid var(--border);
+  }
+  .toc-title {
+    font-size: 12px; font-weight: 700; letter-spacing: .04em; text-transform: uppercase;
+    color: var(--ink); padding: 6px 12px; margin-bottom: 4px;
+  }
+  .toc-list { list-style: none; padding: 0; margin: 0; }
+  .toc-list a {
+    display: block; padding: 4px 12px; color: var(--ink-mute); line-height: 1.5;
+    border-left: 2px solid transparent;
+  }
+  .toc-list a:hover { color: var(--accent); text-decoration: none; }
+  .toc-list a.active { color: var(--accent); border-left-color: var(--accent); font-weight: 500; }
+  .toc-list .lvl-3 { padding-left: 24px; }
+
+  /* Mobile */
+  @media (max-width: 1100px) {
+    .layout { grid-template-columns: var(--sidebar-w) minmax(0, 1fr); }
+    .sidebar-right { display: none; }
+  }
+  @media (max-width: 820px) {
+    .layout { grid-template-columns: minmax(0, 1fr); padding: 16px; }
+    .sidebar-left {
+      position: fixed; top: var(--topbar-h); left: 0; bottom: 0; z-index: 90;
+      width: 80%; max-width: 320px;
+      background: var(--bg); border-right: 1px solid var(--border);
+      padding: 20px; max-height: none;
+      transform: translateX(-100%); transition: transform .2s;
+    }
+    .sidebar-left.open { transform: translateX(0); }
+    .menu-btn { display: grid; }
+    .topnav, .search { display: none; }
+    .article-head h1 { font-size: 32px; }
+    .page-footer { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="menuBtn" aria-label="Toggle navigation">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+  </button>
+  <a href="/" class="brand">
+    <span class="brand-mark">D</span>
+    <span>Debaprasanna Das</span>
+  </a>
+  <nav class="topnav" aria-label="Primary">
+    <a href="#" class="active">Home</a>
+    <a href="#work">Work</a>
+    <a href="#writing">Writing</a>
+    <a href="#now">Now</a>
+  </nav>
+  <div class="topbar-spacer"></div>
+  <div class="search" role="button" tabindex="0" aria-label="Search docs">
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+    <span>Search…</span>
+    <kbd>⌘K</kbd>
+  </div>
+  <button class="icon-btn" id="themeBtn" aria-label="Toggle theme" title="Toggle theme">
+    <svg id="themeIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+  </button>
+  <a class="icon-btn" href="https://www.linkedin.com/in/ddas/" aria-label="LinkedIn" title="LinkedIn">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.85 0-2.13 1.45-2.13 2.94v5.67H9.36V9h3.42v1.56h.05c.48-.9 1.64-1.85 3.38-1.85 3.61 0 4.28 2.38 4.28 5.47v6.27zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.72v20.55C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0z"/></svg>
+  </a>
+  <a class="icon-btn" href="https://github.com/deba-das" aria-label="GitHub" title="GitHub">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.1.79-.25.79-.55v-2.1c-3.2.7-3.87-1.36-3.87-1.36-.52-1.32-1.27-1.67-1.27-1.67-1.04-.71.08-.7.08-.7 1.15.08 1.76 1.18 1.76 1.18 1.02 1.75 2.68 1.24 3.34.95.1-.74.4-1.24.72-1.53-2.55-.29-5.24-1.28-5.24-5.7 0-1.26.45-2.29 1.18-3.1-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.18 1.18.92-.26 1.92-.39 2.91-.39s1.99.13 2.91.39c2.21-1.49 3.18-1.18 3.18-1.18.62 1.59.23 2.76.11 3.05.74.81 1.18 1.84 1.18 3.1 0 4.43-2.69 5.41-5.26 5.69.41.36.78 1.06.78 2.13v3.16c0 .31.21.66.8.55C20.21 21.39 23.5 17.08 23.5 12 23.5 5.65 18.35.5 12 .5z"/></svg>
+  </a>
+</header>
+
+<div class="layout">
+  <aside class="sidebar-left" id="sidebar" aria-label="Sections">
+    <nav class="sb-section">
+      <div class="sb-title">Get started</div>
+      <ul class="sb-list">
+        <li><a href="#" class="current">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#highlights">Highlights</a></li>
+      </ul>
+    </nav>
+    <nav class="sb-section">
+      <div class="sb-title">Work</div>
+      <ul class="sb-list">
+        <li><a href="#work">Selected projects</a></li>
+        <li><a href="#writing">Writing</a></li>
+      </ul>
+    </nav>
+    <nav class="sb-section">
+      <div class="sb-title">Currently</div>
+      <ul class="sb-list">
+        <li><a href="#now">Now</a></li>
+        <li><a href="#contact">Get in touch</a></li>
+      </ul>
+    </nav>
+    <nav class="sb-section">
+      <div class="sb-title">Connect</div>
+      <ul class="sb-list">
+        <li><a href="https://github.com/deba-das">GitHub ↗</a></li>
+        <li><a href="https://www.linkedin.com/in/ddas/">LinkedIn ↗</a></li>
+      </ul>
+    </nav>
+  </aside>
+
+  <main id="content">
+    <nav class="breadcrumbs" aria-label="Breadcrumb">
+      <a href="/">Home</a>
+    </nav>
+
+    <article>
+      <header class="article-head">
+        <h1>Hello, I'm <span class="accent">Debaprasanna Das</span>.</h1>
+        <p class="lead">
+          Principal Engineer building production AI agents on Salesforce's Einstein Platform.
+        </p>
+        <div class="meta">
+          <span class="meta-item">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+            15+ years building production systems
+          </span>
+          <span class="meta-item">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+            Updated 2026-05-07
+          </span>
+          <span class="meta-item">
+            <a href="https://github.com/deba-das/docs">View source on GitHub</a>
+          </span>
+        </div>
+      </header>
+
+      <section>
+        <h2 id="about">About <a class="anchor" href="#about" aria-label="Permalink">#</a></h2>
+        <p>
+          15+ years building and scaling production systems serving millions of users.
+          Currently leading AI agent development on Salesforce's Einstein Platform — designing,
+          deploying, and iterating on production-grade LLM-powered agents that enterprises
+          trust with real customer interactions.
+        </p>
+        <p>
+          Deep roots in distributed systems, observability, and performance at scale, with
+          expertise spanning the full agent lifecycle from prototyping through production
+          hardening.
+        </p>
+
+        <div class="callout note">
+          <div class="callout-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-5M12 8h.01"/></svg>
+          </div>
+          <div>
+            <strong>What I'm focused on this quarter</strong>
+            <p>Hardening AI agents on the Einstein Platform — moving from prototype to production with real eval rigor, observability, and grounding gates that enterprise customers can trust.</p>
+          </div>
+        </div>
+
+        <h2 id="highlights">Highlights <a class="anchor" href="#highlights" aria-label="Permalink">#</a></h2>
+        <div class="stats">
+          <div class="stat">
+            <div class="stat-num">15+</div>
+            <div class="stat-label">Years building production systems</div>
+          </div>
+          <div class="stat">
+            <div class="stat-num">M+</div>
+            <div class="stat-label">Users served</div>
+          </div>
+          <div class="stat">
+            <div class="stat-num">Einstein</div>
+            <div class="stat-label">AI agents in production</div>
+          </div>
+          <div class="stat">
+            <div class="stat-num">Full-cycle</div>
+            <div class="stat-label">Prototype → hardening → scale</div>
+          </div>
+        </div>
+
+        <h2 id="work">Selected work <a class="anchor" href="#work" aria-label="Permalink">#</a></h2>
+        <p>A few projects worth pointing at. Replace these tiles with real work as you publish writeups.</p>
+        <div class="cards">
+          <a class="card" href="#">
+            <span class="card-tag">AI Agent · Production</span>
+            <h3 class="card-title">Project Title One <span class="card-arrow">→</span></h3>
+            <p class="card-desc">
+              One-line description of what this agent does, who uses it, and the measurable outcome it produced.
+            </p>
+            <div class="card-meta">
+              <span>Einstein Platform</span>
+              <span>2026</span>
+            </div>
+          </a>
+          <a class="card" href="#">
+            <span class="card-tag">Distributed Systems</span>
+            <h3 class="card-title">Project Title Two <span class="card-arrow">→</span></h3>
+            <p class="card-desc">
+              A backend / scale / reliability project. Lead with the outcome — what got faster, cheaper, or more reliable.
+            </p>
+            <div class="card-meta">
+              <span>Salesforce</span>
+              <span>2025</span>
+            </div>
+          </a>
+          <a class="card" href="#">
+            <span class="card-tag">Observability</span>
+            <h3 class="card-title">Project Title Three <span class="card-arrow">→</span></h3>
+            <p class="card-desc">
+              An observability, eval, or developer-experience project. The gap it closed and the numbers behind the win.
+            </p>
+            <div class="card-meta">
+              <span>Salesforce</span>
+              <span>2025</span>
+            </div>
+          </a>
+          <a class="card" href="#">
+            <span class="card-tag">Architecture</span>
+            <h3 class="card-title">Project Title Four <span class="card-arrow">→</span></h3>
+            <p class="card-desc">
+              A design-leadership project — RFC, ADR, or architectural decision you led that shaped a team or platform.
+            </p>
+            <div class="card-meta">
+              <span>Salesforce</span>
+              <span>2024</span>
+            </div>
+          </a>
+        </div>
+
+        <h2 id="writing">Writing <a class="anchor" href="#writing" aria-label="Permalink">#</a></h2>
+        <p>Essays, design docs, and postmortems. Each entry links to a full page on this site.</p>
+        <div class="cards">
+          <a class="card" href="#">
+            <span class="card-tag">Writeup</span>
+            <h3 class="card-title">Title of a Technical Essay <span class="card-arrow">→</span></h3>
+            <p class="card-desc">
+              A short hook for the essay — the question it answers in one line. Replace this and link to the full page.
+            </p>
+            <div class="card-meta">
+              <span>2026-04</span>
+              <span>8 min read</span>
+            </div>
+          </a>
+          <a class="card" href="#">
+            <span class="card-tag">Decision Log</span>
+            <h3 class="card-title">Title of an Architecture Decision <span class="card-arrow">→</span></h3>
+            <p class="card-desc">
+              ADR or design-decision writeup. The hook is what you decided and why, not the technology stack.
+            </p>
+            <div class="card-meta">
+              <span>2026-03</span>
+              <span>5 min read</span>
+            </div>
+          </a>
+          <a class="card" href="#">
+            <span class="card-tag">Postmortem</span>
+            <h3 class="card-title">Title of an Incident Writeup <span class="card-arrow">→</span></h3>
+            <p class="card-desc">
+              A blameless postmortem or RCA. Hook on the surprise — the thing that wasn't true that you thought was true.
+            </p>
+            <div class="card-meta">
+              <span>2026-02</span>
+              <span>6 min read</span>
+            </div>
+          </a>
+        </div>
+
+        <h2 id="now">Now <a class="anchor" href="#now" aria-label="Permalink">#</a></h2>
+        <p>What's actually on my plate this quarter, updated occasionally.</p>
+        <ul>
+          <li>Hardening AI agents on the Einstein Platform — moving from prototype to production with real eval rigor.</li>
+          <li>Designing observability and grounding gates that let enterprise customers trust agent decisions.</li>
+          <li>Mentoring engineers across the platform on the full agent lifecycle — design, eval, deployment, iteration.</li>
+          <li>Writing up patterns and anti-patterns we're learning, so the next team doesn't pay the same tuition.</li>
+        </ul>
+
+        <h2 id="contact">Get in touch <a class="anchor" href="#contact" aria-label="Permalink">#</a></h2>
+        <p>The fastest ways to reach me:</p>
+        <ul>
+          <li><strong>GitHub</strong> — <a href="https://github.com/deba-das">github.com/deba-das</a> (open source, code reviews, collaboration)</li>
+          <li><strong>LinkedIn</strong> — <a href="https://www.linkedin.com/in/ddas/">linkedin.com/in/ddas</a> (professional outreach, recruiters)</li>
+        </ul>
+
+        <div class="feedback">
+          Was this page helpful?
+          <button type="button" data-feedback="yes">Yes</button>
+          <button type="button" data-feedback="no">No</button>
+        </div>
+      </section>
+
+      <nav class="page-footer" aria-label="Page navigation">
+        <a class="prev" href="#">
+          <div class="pf-label">← Source</div>
+          <div class="pf-title">github.com/deba-das/docs</div>
+        </a>
+        <a class="next" href="#work">
+          <div class="pf-label">Next →</div>
+          <div class="pf-title">Selected work</div>
+        </a>
+      </nav>
+    </article>
+  </main>
+
+  <aside class="sidebar-right" aria-label="On this page">
+    <div class="toc-title">On this page</div>
+    <ul class="toc-list" id="toc">
+      <li><a href="#about">About</a></li>
+      <li><a href="#highlights">Highlights</a></li>
+      <li><a href="#work">Selected work</a></li>
+      <li><a href="#writing">Writing</a></li>
+      <li><a href="#now">Now</a></li>
+      <li><a href="#contact">Get in touch</a></li>
+    </ul>
+  </aside>
+</div>
+
+<script>
+  // Theme toggle: light → dark → auto
+  (function () {
+    const btn = document.getElementById('themeBtn');
+    const root = document.documentElement;
+    const saved = localStorage.getItem('theme');
+    if (saved) root.setAttribute('data-theme', saved);
+    btn.addEventListener('click', () => {
+      const order = ['light', 'dark', 'auto'];
+      const cur = root.getAttribute('data-theme') || 'auto';
+      const next = order[(order.indexOf(cur) + 1) % order.length];
+      root.setAttribute('data-theme', next);
+      localStorage.setItem('theme', next);
+    });
+  })();
+
+  // Mobile sidebar toggle
+  (function () {
+    const btn = document.getElementById('menuBtn');
+    const sb = document.getElementById('sidebar');
+    btn.addEventListener('click', () => sb.classList.toggle('open'));
+    document.addEventListener('click', (e) => {
+      if (!sb.contains(e.target) && !btn.contains(e.target)) sb.classList.remove('open');
+    });
+  })();
+
+  // TOC active-section tracking via IntersectionObserver
+  (function () {
+    const headings = document.querySelectorAll('article h2[id]');
+    const links = document.querySelectorAll('#toc a');
+    const map = new Map();
+    links.forEach(l => map.set(l.getAttribute('href').slice(1), l));
+    const obs = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) {
+          links.forEach(l => l.classList.remove('active'));
+          const link = map.get(e.target.id);
+          if (link) link.classList.add('active');
+        }
+      });
+    }, { rootMargin: '-80px 0px -70% 0px', threshold: 0 });
+    headings.forEach(h => obs.observe(h));
+  })();
+
+  // Search hotkey hint
+  document.addEventListener('keydown', (e) => {
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+      e.preventDefault();
+      document.querySelector('.search')?.focus();
+      alert('Wire up search here (Algolia DocSearch, Pagefind, or a custom index).');
+    }
+  });
+
+  // Feedback (placeholder — wire to analytics)
+  document.querySelectorAll('[data-feedback]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      btn.textContent = btn.dataset.feedback === 'yes' ? 'Thanks!' : 'Got it — we\'ll improve.';
+      btn.disabled = true;
+    });
+  });
+</script>
+</body>
+</html>
